@@ -49,7 +49,7 @@ public class MainActivity extends Activity {
     private static final String PREFS = "vs_root_otg_prefs";
     private static final String KEY_SERVER = "relay_url";
     private static final String KEY_LANG = "lang";
-    private static final String DEFAULT_SERVER = "http://192.168.0.100:8787";
+    private static final String DEFAULT_SERVER = "https://root-w8ub.onrender.com";
     private static final String TELEGRAM_HANDLE = "Blackmoney54";
 
     private UsbManager usbManager;

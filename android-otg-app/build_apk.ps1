@@ -68,7 +68,7 @@ if (-not (Test-Path $keystore)) {
 
 Write-Host "[6/6] Signing APK..."
 $finalApk = "$outDir\VS_ROOT_OTG.apk"
-& cmd /c "`"$apksigner`" sign --ks `"$keystore`" --ks-pass pass:vsroot123 --ks-key-alias vsroot --key-pass pass:vsroot123 --out `"$finalApk`" `"$build\aligned.apk`""
+& cmd /c "`"$apksigner`" sign --v1-signing-enabled true --v2-signing-enabled true --v3-signing-enabled true --ks `"$keystore`" --ks-pass pass:vsroot123 --ks-key-alias vsroot --key-pass pass:vsroot123 --out `"$finalApk`" `"$build\aligned.apk`""
 if ($LASTEXITCODE -ne 0) { throw "apksigner sign failed" }
 
 & cmd /c "`"$apksigner`" verify --verbose `"$finalApk`""

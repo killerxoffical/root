@@ -67,7 +67,7 @@ public final class RelayClient {
         body.put("connectionMode", mode);
         body.put("deviceInfo", deviceInfo);
 
-        JSONObject res = postJson("/api/client/session", body, 10000);
+        JSONObject res = postJson("/api/client/session", body, 45000);
         JSONObject ver = res.optJSONObject("verification");
         return new SessionInfo(
             res.getString("sessionId"),
@@ -83,8 +83,8 @@ public final class RelayClient {
         String urlStr = baseUrl + "/api/client/poll?session=" + enc(sessionId) + "&secret=" + enc(secret);
         HttpURLConnection c = (HttpURLConnection) new URL(urlStr).openConnection();
         c.setRequestMethod("GET");
-        c.setConnectTimeout(10000);
-        c.setReadTimeout(28000);
+        c.setConnectTimeout(20000);
+        c.setReadTimeout(35000);
         try {
             int code = c.getResponseCode();
             String text = readStream(code < 400 ? c.getInputStream() : c.getErrorStream());
@@ -118,7 +118,7 @@ public final class RelayClient {
         if (message != null) body.put("message", message);
         if (connMode != null) body.put("connectionMode", connMode);
         if (updatedDeviceInfo != null) body.put("deviceInfo", updatedDeviceInfo);
-        return postJson("/api/client/event", body, 10000);
+        return postJson("/api/client/event", body, 45000);
     }
 
     public PayloadDownload openPayload(String sessionId, String secret, String payloadId) throws IOException {
