@@ -3,9 +3,20 @@
   let currentLang = localStorage.getItem("vsrootspace_lang") || "bn";
   let currentFilter = "all";
   let detectedUsbSummary = "";
+  let tutStep = 0;
+  let tutTimer = null;
 
   const elements = {
     langButtons: document.querySelectorAll(".lang-btn"),
+    tutTabs: document.querySelectorAll(".tut-tab"),
+    tutPlayBtn: document.getElementById("tutPlayBtn"),
+    tutPlayLabel: document.getElementById("tutPlayLabel"),
+    tutPrevBtn: document.getElementById("tutPrevBtn"),
+    tutNextBtn: document.getElementById("tutNextBtn"),
+    tutStageBadge: document.getElementById("tutStageBadge"),
+    tutStageTitle: document.getElementById("tutStageTitle"),
+    tutVisualBox: document.getElementById("tutVisualBox"),
+    tutStageDesc: document.getElementById("tutStageDesc"),
     brandSearch: document.getElementById("brandSearch"),
     filterPills: document.querySelectorAll(".pill"),
     brandsGrid: document.getElementById("brandsGrid"),
@@ -56,8 +67,38 @@
       elements.usbStatusText.textContent = t("webUsbHint");
     }
 
+    renderTutorial();
     renderBrands();
     updatePreview();
+  }
+
+  function renderTutorial() {
+    const steps = (window.TUTORIAL_VISUALS && window.TUTORIAL_VISUALS[currentLang]) || window.TUTORIAL_VISUALS.en;
+    const item = steps[tutStep] || steps[0];
+    elements.tutTabs.forEach((tab, idx) => {
+      const active = idx === tutStep;
+      tab.classList.toggle("active", active);
+      tab.setAttribute("aria-selected", active ? "true" : "false");
+    });
+    if (elements.tutStageBadge) elements.tutStageBadge.textContent = item.badge;
+    if (elements.tutStageTitle) elements.tutStageTitle.textContent = item.title;
+    if (elements.tutVisualBox) elements.tutVisualBox.innerHTML = item.html;
+    if (elements.tutStageDesc) elements.tutStageDesc.textContent = item.desc;
+    if (elements.tutPlayLabel) elements.tutPlayLabel.textContent = tutTimer ? t("tutPause") : t("tutPlay");
+  }
+
+  function toggleAutoPlay() {
+    if (tutTimer) {
+      clearInterval(tutTimer);
+      tutTimer = null;
+      renderTutorial();
+      return;
+    }
+    tutTimer = setInterval(() => {
+      tutStep = (tutStep + 1) % 4;
+      renderTutorial();
+    }, 3500);
+    renderTutorial();
   }
 
   function getBadgeClass(category) {
@@ -245,6 +286,31 @@
 
   elements.detectUsbBtn.addEventListener("click", detectUsbDevice);
   elements.copyReportBtn.addEventListener("click", copySummary);
+
+  elements.tutTabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      if (tutTimer) toggleAutoPlay();
+      tutStep = Number(tab.dataset.step) || 0;
+      renderTutorial();
+    });
+  });
+  if (elements.tutPrevBtn) {
+    elements.tutPrevBtn.addEventListener("click", () => {
+      if (tutTimer) toggleAutoPlay();
+      tutStep = (tutStep + 3) % 4;
+      renderTutorial();
+    });
+  }
+  if (elements.tutNextBtn) {
+    elements.tutNextBtn.addEventListener("click", () => {
+      if (tutTimer) toggleAutoPlay();
+      tutStep = (tutStep + 1) % 4;
+      renderTutorial();
+    });
+  }
+  if (elements.tutPlayBtn) {
+    elements.tutPlayBtn.addEventListener("click", toggleAutoPlay);
+  }
 
   applyLanguage(currentLang);
 })();

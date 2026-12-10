@@ -1,6 +1,7 @@
 window.TRANSLATIONS = {
   bn: {
     brandSub: "রিমোট অ্যান্ড্রয়েড রুট স্টুডিও",
+    navTutorial: "কীভাবে করবেন",
     navSetup: "কেবল ও OTG গাইড",
     navModes: "রুট মোড",
     navBrands: "সাপোর্টেড ব্র্যান্ড",
@@ -145,11 +146,28 @@ window.TRANSLATIONS = {
     usbUnsupported: "এই ব্রাউজারে WebUSB সাপোর্ট নেই (PC Chrome/Edge-এ HTTPS লিংকে কাজ করে)। নিচে হাতে ফোনের তথ্য লিখুন।",
     usbNotSecure: "ফাইল সরাসরি খুললে ব্রাউজার নিরাপত্তা কারণে WebUSB বন্ধ রাখে (অনলাইন HTTPS লিংকে কাজ করবে)। নিচে হাতে ফোনের তথ্য লিখুন।",
     usbCancelled: "USB ডিভাইস সিলেক্ট করা হয়নি বা বাতিল করা হয়েছে।",
-    usbFoundPrefix: "সংযুক্ত USB পাওয়া গেছে:"
+    usbFoundPrefix: "সংযুক্ত USB পাওয়া গেছে:",
+
+    tutKicker: "ধাপে ধাপে ভিজ্যুয়াল গাইড",
+    tutTitle: "ভিডিও ছাড়াই ৪ ধাপে দেখে নিন কীভাবে কানেক্ট ও রুট করবেন",
+    tutSub: "নিচের ধাপগুলোতে ক্লিক করুন অথবা \"অটো গাইড চালান\" চাপুন—প্রতিটি কাজ ফোনের স্ক্রিনসহ সহজভাবে দেখানো হয়েছে।",
+    tutPlay: "অটো গাইড চালান",
+    tutPause: "থামান (Pause)",
+    tutPrev: "আগের ধাপ",
+    tutNext: "পরের ধাপ",
+    tutS1Title: "টার্গেট ফোনের সেটিংস অন করুন",
+    tutS1Sub: "Build Number ৭ বার ট্যাপ → OEM Unlock ও USB Debugging অন",
+    tutS2Title: "অ্যাপ ইনস্টল ও OTG কেবল সংযোগ",
+    tutS2Sub: "২য় ফোনে VS_ROOT_OTG.apk নামিয়ে OTG দিয়ে ১ম ফোনে লাগান",
+    tutS3Title: "Connect, Allow এবং সেশন কোড পাঠানো",
+    tutS3Sub: "পপআপে OK/Allow দিয়ে ৬ সংখ্যার কোড @Blackmoney54-এ পাঠান",
+    tutS4Title: "Volume Up কনফার্ম ও অটো-রুট সম্পন্ন",
+    tutS4Sub: "স্ক্রিনে আনলক এলে Volume Up চাপুন, বাকি কাজ অ্যাডমিন শেষ করবেন"
   },
 
   en: {
     brandSub: "Remote Android Root Studio",
+    navTutorial: "How It Works",
     navSetup: "Cables & OTG Guide",
     navModes: "Root Modes",
     navBrands: "Supported Brands",
@@ -294,11 +312,28 @@ window.TRANSLATIONS = {
     usbUnsupported: "WebUSB is not supported in this browser (requires PC Chrome/Edge over HTTPS). Enter details manually below.",
     usbNotSecure: "WebUSB is blocked when opened via local file:// (works on HTTPS hosting). Enter details manually below.",
     usbCancelled: "USB device selection cancelled.",
-    usbFoundPrefix: "Detected USB Device:"
+    usbFoundPrefix: "Detected USB Device:",
+
+    tutKicker: "Interactive Step Guide",
+    tutTitle: "See All 4 Connection & Rooting Steps Visually",
+    tutSub: "Click any step below or tap Play Guide to view phone screens, permission popups, and cable setup clearly.",
+    tutPlay: "Play Guide",
+    tutPause: "Pause",
+    tutPrev: "Previous",
+    tutNext: "Next",
+    tutS1Title: "Enable Settings on Target Phone",
+    tutS1Sub: "Tap Build Number 7× → Enable OEM Unlock & USB Debugging",
+    tutS2Title: "Install App & Plug OTG Cable",
+    tutS2Sub: "Install VS_ROOT_OTG.apk on 2nd phone and connect to target phone",
+    tutS3Title: "Connect, Tap Allow & Send Session",
+    tutS3Sub: "Grant USB popups and send 6-digit code to @Blackmoney54",
+    tutS4Title: "Press Volume Up & Wait for Completion",
+    tutS4Sub: "Confirm bootloader unlock once; admin finishes rooting remotely"
   },
 
   ar: {
     brandSub: "مختبر روت أندرويد عن بُعد",
+    navTutorial: "طريقة الاستخدام",
     navSetup: "الكابلات و OTG",
     navModes: "أوضاع الروت",
     navBrands: "الشركات المدعومة",
@@ -443,6 +478,190 @@ window.TRANSLATIONS = {
     usbUnsupported: "متصفحك لا يدعم WebUSB (يعمل على Chrome/Edge للكمبيوتر عبر HTTPS). أدخل البيانات يدوياً أدناه.",
     usbNotSecure: "يتم تعطيل WebUSB عند فتح الملف محلياً file:// (يعمل على رابط HTTPS). أدخل البيانات يدوياً أدناه.",
     usbCancelled: "تم إلغاء اختيار جهاز USB.",
-    usbFoundPrefix: "تم العثور على جهاز USB:"
+    usbFoundPrefix: "تم العثور على جهاز USB:",
+
+    tutKicker: "دليل مرئي خطوة بخطوة",
+    tutTitle: "شاهد خطوات التوصيل والروت الأربع بوضوح بدون فيديو",
+    tutSub: "اضغط على أي خطوة أو اختر تشغيل الدليل لمشاهدة شاشات الهاتف والنوافذ المطلوبة بسهولة.",
+    tutPlay: "تشغيل الدليل",
+    tutPause: "إيقاف",
+    tutPrev: "السابق",
+    tutNext: "التالي",
+    tutS1Title: "تفعيل الإعدادات في الهاتف المستهدف",
+    tutS1Sub: "اضغط رقم البناء ٧ مرات ← فعّل OEM Unlock و USB Debugging",
+    tutS2Title: "تثبيت التطبيق وتوصيل كابل OTG",
+    tutS2Sub: "ثبّت VS_ROOT_OTG.apk على الهاتف المساعد وصله بالهاتف المستهدف",
+    tutS3Title: "الاتصال والموافقة وإرسال رمز الجلسة",
+    tutS3Sub: "وافق على نوافذ USB وأرسل الرمز المكون من ٦ أرقام إلى @Blackmoney54",
+    tutS4Title: "تأكيد بزر رفع الصوت وإتمام الروت",
+    tutS4Sub: "اضغط Volume Up عند طلب الفتح ودع المشرف يكمل التثبيت عن بُعد"
   }
+};
+
+window.TUTORIAL_VISUALS = {
+  bn: [
+    {
+      badge: "STEP 01 / 04",
+      title: "১ম ফোনে Developer Options ও USB Debugging অন করুন",
+      desc: "যে ফোনটি রুট করবেন সেটির Settings → About Phone → Build Number-এ টানা ৭ বার ট্যাপ করুন। তারপর System → Developer Options-এ ঢুকে 'OEM Unlocking' ও 'USB Debugging' সুইচ দুটি অন করুন।",
+      html: `
+        <div class="mock-phone">
+          <div class="mock-bar"><span>Developer Options</span><span class="mock-pill">ON</span></div>
+          <div class="mock-row"><span>1. Build Number</span><span class="mock-pill">7× Tap</span></div>
+          <div class="mock-row"><span>2. OEM Unlocking</span><span class="mock-toggle"></span></div>
+          <div class="mock-row"><span>3. USB Debugging</span><span class="mock-toggle"></span></div>
+        </div>`
+    },
+    {
+      badge: "STEP 02 / 04",
+      title: "২য় ফোনে অ্যাপ নামিয়ে OTG ও ডাটা কেবল লাগান",
+      desc: "পিসি না থাকলে আপনার ২য়/হোস্ট ফোনে এই পেজ থেকেই VS_ROOT_OTG.apk ডাউনলোড করে ইনস্টল করুন। ২য় ফোনে OTG অ্যাডাপ্টার লাগিয়ে ডাটা কেবল দিয়ে ১ম ফোনে যুক্ত করুন (দরকার হলে ২য় ফোনের Settings-এ OTG অপশন অন করুন)।",
+      html: `
+        <div class="mock-photo-frame">
+          <img src="assets/setup-two-phones-otg.jpg" alt="2 Phones OTG Setup" />
+          <div class="mock-steps-mini">
+            <span>① Host Phone (VS_ROOT_OTG.apk)</span>
+            <span>② OTG Adapter</span>
+            <span>③ Data Cable → Target Phone</span>
+          </div>
+        </div>`
+    },
+    {
+      badge: "STEP 03 / 04",
+      title: "Connect চাপুন, Allow দিন ও @Blackmoney54-এ পাঠান",
+      desc: "অ্যাপে 'ফোন কানেক্ট ও যাচাই করুন' বাটনে চাপুন। ২য় ফোনে 'Allow USB?' পপআপে OK এবং ১ম ফোনে 'Allow USB Debugging?' এলে Allow দিন। সাথে সাথে ৬ সংখ্যার কোড তৈরি হবে—'Send to @Blackmoney54' বাটনে চাপলেই আপনার ফোনের তথ্য অ্যাডমিনের কাছে চলে যাবে।",
+      html: `
+        <div class="mock-phone">
+          <div class="mock-bar"><span>VS ROOT OTG</span><span class="mock-pill">#482910</span></div>
+          <div class="mock-popup">
+            <strong>Allow USB Debugging?</strong><br/>
+            <small>১ম ফোনে 'Always allow' টিক দিয়ে Allow চাপুন</small>
+            <div class="mock-popup-btns"><span class="mock-btn-ok">Allow / OK</span></div>
+          </div>
+          <div class="mock-row" style="margin-top:10px;"><span>Telegram @Blackmoney54</span><span class="mock-pill">Send #482910</span></div>
+        </div>`
+    },
+    {
+      badge: "STEP 04 / 04",
+      title: "অ্যাডমিন কাজ শুরু করলে কেবল খুলবেন না",
+      desc: "অ্যাডমিন আপনার ফোন যাচাই করে কাজ শুরু করলে ফোন অটো Fastboot মোডে যাবে (আবার Allow USB? এলে OK দিন)। আনলক কনফার্মেশন স্ক্রিন এলে শুধু একবার Volume Up বাটন চাপুন—তারপর বাকি রুট অটোমেটিক শেষ হবে!",
+      html: `
+        <div class="mock-phone">
+          <div class="mock-bar"><span>Rooting Session #482910</span><span class="mock-pill">LIVE</span></div>
+          <div class="mock-row"><span>Fastboot Unlock</span><span class="mock-pill">Press Vol +</span></div>
+          <div class="mock-progress"><div></div></div>
+          <div style="font-size:0.8rem;color:#0f766e;font-weight:700;text-align:center;">Applying Root Package... Do not unplug</div>
+        </div>`
+    }
+  ],
+  en: [
+    {
+      badge: "STEP 01 / 04",
+      title: "Enable OEM Unlock & USB Debugging on Target Phone",
+      desc: "On the phone to be rooted, go to Settings → About Phone and tap Build Number 7 times. Open System → Developer Options and turn ON both 'OEM Unlocking' and 'USB Debugging'.",
+      html: `
+        <div class="mock-phone">
+          <div class="mock-bar"><span>Developer Options</span><span class="mock-pill">ON</span></div>
+          <div class="mock-row"><span>1. Build Number</span><span class="mock-pill">7× Tap</span></div>
+          <div class="mock-row"><span>2. OEM Unlocking</span><span class="mock-toggle"></span></div>
+          <div class="mock-row"><span>3. USB Debugging</span><span class="mock-toggle"></span></div>
+        </div>`
+    },
+    {
+      badge: "STEP 02 / 04",
+      title: "Install Host App & Connect Both Phones via OTG",
+      desc: "Download and install VS_ROOT_OTG.apk on your 2nd Android phone. Plug the OTG adapter into the 2nd phone and connect the target phone with a USB Data Cable.",
+      html: `
+        <div class="mock-photo-frame">
+          <img src="assets/setup-two-phones-otg.jpg" alt="2 Phones OTG Setup" />
+          <div class="mock-steps-mini">
+            <span>① Host Phone (VS_ROOT_OTG.apk)</span>
+            <span>② OTG Adapter</span>
+            <span>③ Data Cable → Target Phone</span>
+          </div>
+        </div>`
+    },
+    {
+      badge: "STEP 03 / 04",
+      title: "Tap Connect, Allow Prompts & Send Session Code",
+      desc: "Tap 'Connect & Verify Phone' in the app. Tap OK on the USB popup on your 2nd phone and Allow on 'Allow USB Debugging?' on the target phone. Send the 6-digit Session Code directly to @Blackmoney54.",
+      html: `
+        <div class="mock-phone">
+          <div class="mock-bar"><span>VS ROOT OTG</span><span class="mock-pill">#482910</span></div>
+          <div class="mock-popup">
+            <strong>Allow USB Debugging?</strong><br/>
+            <small>Check 'Always allow' and tap Allow on Target Phone</small>
+            <div class="mock-popup-btns"><span class="mock-btn-ok">Allow / OK</span></div>
+          </div>
+          <div class="mock-row" style="margin-top:10px;"><span>Telegram @Blackmoney54</span><span class="mock-pill">Send #482910</span></div>
+        </div>`
+    },
+    {
+      badge: "STEP 04 / 04",
+      title: "Confirm Volume Up & Keep Cable Plugged In",
+      desc: "Once verified, the operator starts the process remotely. Tap OK if USB asks again in Fastboot, press Volume Up once if unlock confirmation appears, and keep the cable connected until 100%.",
+      html: `
+        <div class="mock-phone">
+          <div class="mock-bar"><span>Rooting Session #482910</span><span class="mock-pill">LIVE</span></div>
+          <div class="mock-row"><span>Bootloader Unlock</span><span class="mock-pill">Press Vol +</span></div>
+          <div class="mock-progress"><div></div></div>
+          <div style="font-size:0.8rem;color:#0f766e;font-weight:700;text-align:center;">Applying Root Package... Do not unplug</div>
+        </div>`
+    }
+  ],
+  ar: [
+    {
+      badge: "الخطوة 01 / 04",
+      title: "تفعيل OEM Unlock وتصحيح USB على الهاتف المستهدف",
+      desc: "في الهاتف المطلوب عمل روت له، ادخل الإعدادات ← حول الهاتف واضغط على رقم البناء ٧ مرات. ثم افتح خيارات المطور وفعّل خياري 'إلغاء قفل OEM' و 'تصحيح أخطاء USB'.",
+      html: `
+        <div class="mock-phone">
+          <div class="mock-bar"><span>Developer Options</span><span class="mock-pill">ON</span></div>
+          <div class="mock-row"><span>1. Build Number</span><span class="mock-pill">7× Tap</span></div>
+          <div class="mock-row"><span>2. OEM Unlocking</span><span class="mock-toggle"></span></div>
+          <div class="mock-row"><span>3. USB Debugging</span><span class="mock-toggle"></span></div>
+        </div>`
+    },
+    {
+      badge: "الخطوة 02 / 04",
+      title: "تثبيت التطبيق وربط الهاتفين عبر محول OTG",
+      desc: "ثبّت تطبيق VS_ROOT_OTG.apk على الهاتف المساعد، ثم ركّب وصلة OTG في الهاتف المساعد وصلها بالهاتف المستهدف عبر كابل بيانات USB.",
+      html: `
+        <div class="mock-photo-frame">
+          <img src="assets/setup-two-phones-otg.jpg" alt="توصيل هاتفين عبر OTG" />
+          <div class="mock-steps-mini">
+            <span>① الهاتف المساعد</span>
+            <span>② محول OTG</span>
+            <span>③ كابل البيانات ← الهاتف المستهدف</span>
+          </div>
+        </div>`
+    },
+    {
+      badge: "الخطوة 03 / 04",
+      title: "الاتصال والموافقة وإرسال رمز الجلسة",
+      desc: "اضغط 'توصيل وفحص الهاتف' في التطبيق، ثم وافق على إذن USB في الهاتف المساعد ونافذة USB Debugging في الهاتف المستهدف، وأرسل رمز الجلسة المكون من ٦ أرقام إلى @Blackmoney54.",
+      html: `
+        <div class="mock-phone">
+          <div class="mock-bar"><span>VS ROOT OTG</span><span class="mock-pill">#482910</span></div>
+          <div class="mock-popup">
+            <strong>Allow USB Debugging?</strong><br/>
+            <small>اختر السماح دائماً واضغط Allow</small>
+            <div class="mock-popup-btns"><span class="mock-btn-ok">Allow / OK</span></div>
+          </div>
+          <div class="mock-row" style="margin-top:10px;"><span>Telegram @Blackmoney54</span><span class="mock-pill">Send #482910</span></div>
+        </div>`
+    },
+    {
+      badge: "الخطوة 04 / 04",
+      title: "التأكيد بزر رفع الصوت وإتمام الروت تلقائياً",
+      desc: "عند بدء المشرف بالتنفيذ، وافق على إذن USB عند الدخول لوضع Fastboot، واضغط زر رفع الصوت (Volume Up) مرة واحدة عند طلب تأكيد فتح البوتلودر دون فصل الكابل.",
+      html: `
+        <div class="mock-phone">
+          <div class="mock-bar"><span>Session #482910</span><span class="mock-pill">LIVE</span></div>
+          <div class="mock-row"><span>Bootloader Unlock</span><span class="mock-pill">Volume Up</span></div>
+          <div class="mock-progress"><div></div></div>
+          <div style="font-size:0.8rem;color:#0f766e;font-weight:700;text-align:center;">جارٍ تثبيت الروت... لا تفصل الكابل</div>
+        </div>`
+    }
+  ]
 };

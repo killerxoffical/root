@@ -28,6 +28,7 @@
       </a>
 
       <nav class="main-nav" aria-label="Primary navigation">
+        <a href="#tutorial" data-i18n="navTutorial">কিভাবে করবেন</a>
         <a href="#setup" data-i18n="navSetup">কেবল ও OTG গাইড</a>
         <a href="#modes" data-i18n="navModes">রুট মোড</a>
         <a href="#brands" data-i18n="navBrands">সাপোর্টেড ব্র্যান্ড</a>
@@ -144,6 +145,74 @@
             <span data-i18n="wipeShortNote">গুরুত্বপূর্ণ: প্রথমবার Bootloader Unlock করলে ফোনের সব ডেটা মুছে যায়। কাজ শুরুর আগে ব্যাকআপ রাখুন।</span>
           </div>
         </aside>
+      </div>
+    </section>
+
+    <!-- Interactive Visual Step-by-Step Tutorial (Replaces Video in 3 Languages) -->
+    <section id="tutorial" class="section tutorial-section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker" data-i18n="tutKicker">ধাপে ধাপে ভিজ্যুয়াল গাইড</span>
+          <h2 data-i18n="tutTitle">ভিডিও ছাড়াই ৪ ধাপে দেখে নিন কীভাবে কানেক্ট ও রুট করবেন</h2>
+          <p data-i18n="tutSub">নিচের ধাপগুলোতে ক্লিক করুন অথবা "Play Guide" চাপুন—প্রতিটি কাজ ফোনের স্ক্রিনসহ সহজভাবে দেখানো হয়েছে।</p>
+        </div>
+
+        <div class="tut-shell">
+          <div class="tut-steps-col">
+            <div class="tut-controls">
+              <button type="button" id="tutPlayBtn" class="btn btn-primary btn-sm">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                </svg>
+                <span id="tutPlayLabel" data-i18n="tutPlay">অটো গাইড চালান</span>
+              </button>
+              <div class="tut-nav-btns">
+                <button type="button" id="tutPrevBtn" class="btn btn-secondary btn-sm" data-i18n="tutPrev">আগের ধাপ</button>
+                <button type="button" id="tutNextBtn" class="btn btn-secondary btn-sm" data-i18n="tutNext">পরের ধাপ</button>
+              </div>
+            </div>
+
+            <div class="tut-tab-list" role="tablist" aria-label="Tutorial steps">
+              <button type="button" class="tut-tab active" data-step="0" role="tab" aria-selected="true">
+                <span class="tut-num">01</span>
+                <span>
+                  <strong data-i18n="tutS1Title">টার্গেট ফোনের সেটিংস অন করুন</strong>
+                  <small data-i18n="tutS1Sub">Build Number ৭ বার ট্যাপ → OEM Unlock ও USB Debugging অন</small>
+                </span>
+              </button>
+              <button type="button" class="tut-tab" data-step="1" role="tab" aria-selected="false">
+                <span class="tut-num">02</span>
+                <span>
+                  <strong data-i18n="tutS2Title">অ্যাপ ইনস্টল ও OTG কেবল সংযোগ</strong>
+                  <small data-i18n="tutS2Sub">২য় ফোনে VS_ROOT_OTG.apk নামিয়ে OTG দিয়ে ১ম ফোনে লাগান</small>
+                </span>
+              </button>
+              <button type="button" class="tut-tab" data-step="2" role="tab" aria-selected="false">
+                <span class="tut-num">03</span>
+                <span>
+                  <strong data-i18n="tutS3Title">Connect, Allow এবং সেশন কোড পাঠানো</strong>
+                  <small data-i18n="tutS3Sub">পপআপে OK/Allow দিয়ে ৬ সংখ্যার কোড @Blackmoney54-এ পাঠান</small>
+                </span>
+              </button>
+              <button type="button" class="tut-tab" data-step="3" role="tab" aria-selected="false">
+                <span class="tut-num">04</span>
+                <span>
+                  <strong data-i18n="tutS4Title">Volume Up কনফার্ম ও অটো-রুট সম্পন্ন</strong>
+                  <small data-i18n="tutS4Sub">স্ক্রিনে আনলক এলে Volume Up চাপুন, বাকি কাজ অ্যাডমিন শেষ করবেন</small>
+                </span>
+              </button>
+            </div>
+          </div>
+
+          <div class="tut-stage" aria-live="polite">
+            <div class="tut-stage-head">
+              <span class="badge badge-teal" id="tutStageBadge">STEP 01 / 04</span>
+              <span class="tut-stage-title" id="tutStageTitle"></span>
+            </div>
+            <div id="tutVisualBox" class="tut-visual-box"></div>
+            <p id="tutStageDesc" class="tut-stage-desc"></p>
+          </div>
+        </div>
       </div>
     </section>
 
