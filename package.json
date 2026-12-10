@@ -1,0 +1,12 @@
+{
+  "name": "vs-root-space",
+  "version": "1.0.0",
+  "private": true,
+  "description": "VS ROOT SPACE web & live OTG relay service",
+  "scripts": {
+    "start": "node relay-server/server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
