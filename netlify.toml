@@ -16,3 +16,13 @@
   from = "/android-otg-app/*"
   to = "/index.html"
   status = 404
+
+[[redirects]]
+  from = "/server.js"
+  to = "/index.html"
+  status = 404
+
+[[redirects]]
+  from = "/package.json"
+  to = "/index.html"
+  status = 404
