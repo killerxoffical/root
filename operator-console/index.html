@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VS ROOT SPACE — Operator Console</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --subtle: #f1f4f8;
+      --border: #e2e6ec;
+      --border-strong: #cbd2dc;
+      --ink: #0f172a;
+      --ink-sec: #475569;
+      --muted: #64748b;
+      --accent: #0f766e;
+      --accent-soft: #f0fdfa;
+      --green: #15803d;
+      --green-bg: #f0fdf4;
+      --amber: #b45309;
+      --amber-bg: #fffbeb;
+      --red: #b91c1c;
+      --red-bg: #fef2f2;
+      --font-sans: "Hind Siliguri", "Plus Jakarta Sans", sans-serif;
+      --font-mono: "JetBrains Mono", monospace;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: var(--font-sans); background: var(--bg); color: var(--ink); font-size: 15px; line-height: 1.55; }
+    .topbar { background: var(--surface); border-bottom: 1px solid var(--border); padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; position: sticky; top: 0; z-index: 20; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+    .brand img { width: 32px; height: 32px; border-radius: 8px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 13px; border-radius: 8px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--ink); font-family: inherit; font-weight: 600; font-size: 0.86rem; cursor: pointer; }
+    .btn:hover { background: var(--subtle); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-primary:hover { background: #0d5e57; }
+    .btn-danger { background: var(--red-bg); border-color: #fecaca; color: var(--red); }
+    .btn-amber { background: var(--amber-bg); border-color: #fde68a; color: var(--amber); }
+
+    .auth-box { max-width: 420px; margin: 90px auto; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 26px; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06); }
+    .auth-box h1 { margin: 0 0 6px; font-size: 1.25rem; }
+    .auth-box p { margin: 0 0 16px; color: var(--ink-sec); font-size: 0.9rem; }
+    .input { width: 100%; padding: 10px 12px; border: 1px solid var(--border-strong); border-radius: 8px; font-family: inherit; font-size: 0.92rem; background: var(--surface); }
+    .mono { font-family: var(--font-mono); }
+
+    .workspace { display: none; grid-template-columns: 300px 1fr; min-height: calc(100vh - 59px); }
+    .workspace.active { display: grid; }
+    .sidebar { background: var(--surface); border-right: 1px solid var(--border); padding: 16px; overflow-y: auto; }
+    .sidebar-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .session-item { border: 1px solid var(--border); border-radius: 10px; padding: 11px 12px; margin-bottom: 10px; cursor: pointer; background: var(--bg); }
+    .session-item.selected { border-color: var(--accent); background: var(--accent-soft); }
+    .session-top { display: flex; justify-content: space-between; align-items: center; font-weight: 700; }
+    .session-sub { font-size: 0.82rem; color: var(--ink-sec); margin-top: 3px; }
+    .badge { display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+    .b-ready { background: var(--green-bg); color: var(--green); }
+    .b-pc { background: var(--amber-bg); color: var(--amber); }
+    .b-block { background: var(--red-bg); color: var(--red); }
+
+    .main { padding: 20px; display: grid; gap: 18px; align-content: start; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+    .card h2 { margin: 0 0 12px; font-size: 1.05rem; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .specs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
+    .spec-box { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 9px 11px; }
+    .spec-box small { display: block; color: var(--muted); font-size: 0.75rem; }
+    .spec-box strong { font-size: 0.88rem; word-break: break-all; }
+
+    .verdict-box { padding: 13px 15px; border-radius: 10px; border: 1px solid var(--border); margin-top: 12px; }
+    .verdict-box.ready { background: var(--green-bg); border-color: #bbf7d0; }
+    .verdict-box.pc { background: var(--amber-bg); border-color: #fde68a; }
+    .verdict-box.block { background: var(--red-bg); border-color: #fecaca; }
+
+    .actions-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+    .action-panel { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 13px; display: grid; gap: 8px; align-content: start; }
+    .action-panel h3 { margin: 0; font-size: 0.92rem; }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+    .logs { background: #0f172a; color: #e2e8f0; border-radius: 10px; padding: 12px; font-family: var(--font-mono); font-size: 0.78rem; max-height: 280px; overflow-y: auto; white-space: pre-wrap; }
+    .empty { color: var(--muted); padding: 40px; text-align: center; }
+
+    @media (max-width: 860px) {
+      .workspace.active { grid-template-columns: 1fr; }
+      .sidebar { border-right: 0; border-bottom: 1px solid var(--border); }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="../assets/logo.svg" alt="VS ROOT SPACE" />
+      <span>VS ROOT SPACE — Operator Console</span>
+    </div>
+    <div class="row">
+      <span id="connState" class="mono" style="font-size:0.8rem;color:var(--muted);">Locked</span>
+      <button type="button" id="logoutBtn" class="btn" style="display:none;">Lock Console</button>
+    </div>
+  </header>
+
+  <section id="authGate" class="auth-box">
+    <h1>Operator Login</h1>
+    <p>সার্ভার চালু করার সময় টার্মিনালে বা <code>relay-server/.operator-key</code> ফাইলে থাকা Operator Key দিন।</p>
+    <div style="display:grid;gap:10px;">
+      <input type="password" id="keyInput" class="input mono" placeholder="VSOP-XXXXXXXXXXXXXXXX" />
+      <button type="button" id="loginBtn" class="btn btn-primary">Open Operator Console</button>
+      <div id="authErr" style="color:var(--red);font-size:0.85rem;"></div>
+    </div>
+  </section>
+
+  <main id="workspace" class="workspace">
+    <aside class="sidebar">
+      <div class="sidebar-head">
+        <strong>Live Sessions (<span id="sessionCount">0</span>)</strong>
+        <button type="button" id="refreshBtn" class="btn" style="padding:4px 9px;font-size:0.78rem;">Refresh</button>
+      </div>
+      <div id="sessionList"></div>
+    </aside>
+
+    <section class="main" id="detailArea">
+      <div class="card empty">বাম পাশ থেকে একটি কাস্টমার সেশন সিলেক্ট করুন (বা নতুন কাস্টমার অ্যাপে Connect দেওয়া পর্যন্ত অপেক্ষা করুন)।</div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      let operatorKey = sessionStorage.getItem("vs_op_key") || "";
+      let selectedId = null;
+      let sessionsCache = [];
+      let pollTimer = null;
+
+      const el = {
+        authGate: document.getElementById("authGate"),
+        workspace: document.getElementById("workspace"),
+        keyInput: document.getElementById("keyInput"),
+        loginBtn: document.getElementById("loginBtn"),
+        authErr: document.getElementById("authErr"),
+        logoutBtn: document.getElementById("logoutBtn"),
+        connState: document.getElementById("connState"),
+        sessionCount: document.getElementById("sessionCount"),
+        sessionList: document.getElementById("sessionList"),
+        detailArea: document.getElementById("detailArea"),
+        refreshBtn: document.getElementById("refreshBtn")
+      };
+
+      async function api(url, opts = {}) {
+        const headers = { ...(opts.headers || {}), "x-operator-key": operatorKey };
+        const res = await fetch(url, { ...opts, headers });
+        const json = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(json.error || `HTTP ${res.status}`);
+        return json;
+      }
+
+      async function tryLogin(key) {
+        operatorKey = key.trim();
+        if (!operatorKey) return;
+        try {
+          const data = await api("/api/operator/sessions");
+          sessionStorage.setItem("vs_op_key", operatorKey);
+          el.authErr.textContent = "";
+          el.authGate.style.display = "none";
+          el.workspace.classList.add("active");
+          el.logoutBtn.style.display = "inline-flex";
+          el.connState.textContent = "Online";
+          renderSessions(data.sessions || []);
+          if (!pollTimer) pollTimer = setInterval(fetchSessions, 2500);
+        } catch (err) {
+          el.authErr.textContent = "Key ভুল হয়েছে অথবা সার্ভার চালু নেই: " + err.message;
+          sessionStorage.removeItem("vs_op_key");
+        }
+      }
+
+      async function fetchSessions() {
+        try {
+          const data = await api("/api/operator/sessions");
+          renderSessions(data.sessions || []);
+        } catch (err) {
+          el.connState.textContent = "Error: " + err.message;
+        }
+      }
+
+      function verdictClass(v) {
+        if (v === "MOBILE_OTG_READY") return ["b-ready", "ready", "Mobile OTG Ready"];
+        if (v === "NEEDS_PC") return ["b-pc", "pc", "PC Required"];
+        return ["b-block", "block", "Verify / Locked"];
+      }
+
+      function esc(s) {
+        return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+
+      function renderSessions(list) {
+        sessionsCache = list;
+        el.sessionCount.textContent = list.length;
+        if (list.length === 0) {
+          el.sessionList.innerHTML = '<div style="color:var(--muted);font-size:0.85rem;">কোনো সেশন কানেক্টেড নেই।</div>';
+          el.detailArea.innerHTML = '<div class="card empty">কাস্টমার তার ২য় ফোনের <strong>VS ROOT OTG</strong> অ্যাপে Connect দিলে এখানে অটোমেটিক চলে আসবে।</div>';
+          return;
+        }
+        if (!selectedId || !list.some((s) => s.id === selectedId)) {
+          selectedId = list[0].id;
+        }
+        el.sessionList.innerHTML = list.map((s) => {
+          const [bCls, , bText] = verdictClass(s.verification?.verdict);
+          const d = s.deviceInfo || {};
+          return `
+            <div class="session-item ${s.id === selectedId ? "selected" : ""}" data-sid="${esc(s.id)}">
+              <div class="session-top">
+                <span class="mono">#${esc(s.id)}</span>
+                <span class="badge ${bCls}">${esc(bText)}</span>
+              </div>
+              <div class="session-sub">${esc(d.brand || "?")} ${esc(d.model || "Scanning...")}</div>
+              <div class="session-sub mono" style="font-size:0.74rem;">${esc(s.connectionMode)} · ${esc(s.statusText)}</div>
+            </div>`;
+        }).join("");
+
+        el.sessionList.querySelectorAll("[data-sid]").forEach((node) => {
+          node.addEventListener("click", () => {
+            selectedId = node.dataset.sid;
+            renderSessions(sessionsCache);
+          });
+        });
+
+        const current = list.find((s) => s.id === selectedId);
+        if (current) renderDetail(current);
+      }
+
+      function renderDetail(s) {
+        const d = s.deviceInfo || {};
+        const v = s.verification || {};
+        const [bCls, boxCls, bText] = verdictClass(v.verdict);
+        const defaultBootPart = v.targetPartition || "boot_a";
+        const defaultVbPart = "vbmeta" + (d.slotSuffix || d.currentSlot || "");
+
+        // Preserve file input / partition input if user already typed in current render
+        const existingLogBox = document.getElementById("opLogs");
+        const shouldScrollLogs = !existingLogBox || (existingLogBox.scrollHeight - existingLogBox.scrollTop - existingLogBox.clientHeight < 30);
+
+        el.detailArea.innerHTML = `
+          <div class="card">
+            <h2>
+              <span>Session <span class="mono">#${esc(s.id)}</span> — ${esc(d.brand || "")} ${esc(d.model || "Unknown Device")}</span>
+              <span class="row">
+                <button type="button" class="btn" id="copyAiBtn">Copy Summary for AI Check</button>
+                <button type="button" class="btn btn-danger" id="closeSessBtn">Close Session</button>
+              </span>
+            </h2>
+
+            <div class="specs-grid">
+              <div class="spec-box"><small>Connection Mode</small><strong class="mono">${esc(s.connectionMode)}</strong></div>
+              <div class="spec-box"><small>Brand / Manufacturer</small><strong>${esc(d.brand || "-")} / ${esc(d.manufacturer || "-")}</strong></div>
+              <div class="spec-box"><small>Model / Codename</small><strong>${esc(d.model || "-")} (${esc(d.device || "-")})</strong></div>
+              <div class="spec-box"><small>Build Number</small><strong class="mono">${esc(d.buildId || "-")}</strong></div>
+              <div class="spec-box"><small>Android / Hardware</small><strong>${esc(d.androidVersion || "-")} · ${esc(d.hardware || d.platform || "-")}</strong></div>
+              <div class="spec-box"><small>Bootloader / Slot / init_boot</small><strong class="mono">lock:${esc(d.bootloaderLocked ?? d.fastbootUnlocked ?? "?")} | slot:${esc(d.slotSuffix || d.currentSlot || "single")} | init_boot:${d.hasInitBoot ? "YES" : "NO"}</strong></div>
+            </div>
+
+            <div class="verdict-box ${boxCls}">
+              <div class="row" style="justify-content:space-between;">
+                <strong>Auto-Verdict: ${esc(v.mode || bText)}</strong>
+                <span class="badge ${bCls}">${esc(v.verdict || "")}</span>
+              </div>
+              <div style="margin-top:4px;font-size:0.9rem;">${esc(v.headlineBn || "")}</div>
+              <div style="font-size:0.82rem;color:var(--ink-sec);">${esc(v.headlineEn || "")}</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2><span>Remote Root Controls (Executes via Customer OTG)</span><span class="mono" style="font-size:0.8rem;color:var(--accent);">Queue: ${s.queueLength}</span></h2>
+            <div class="actions-grid">
+              <div class="action-panel">
+                <h3>1. Scan &amp; Reboot</h3>
+                <div class="row">
+                  <button type="button" class="btn" data-cmd="adb_probe">Scan ADB Info</button>
+                  <button type="button" class="btn" data-cmd="fastboot_probe">Read Fastboot Vars</button>
+                </div>
+                <div class="row">
+                  <button type="button" class="btn btn-primary" data-cmd="adb_reboot_bootloader">Reboot to Fastboot</button>
+                  <button type="button" class="btn" data-cmd="fastboot_reboot">Fastboot Reboot System</button>
+                </div>
+              </div>
+
+              <div class="action-panel">
+                <h3>2. Unlock Bootloader</h3>
+                <p style="margin:0;font-size:0.82rem;color:var(--ink-sec);">কাস্টমারকে টার্গেট ফোনে Volume Up চাপতে বলবে।</p>
+                <div class="row">
+                  <button type="button" class="btn btn-amber" data-cmd="fastboot_unlock">flashing unlock</button>
+                  <button type="button" class="btn btn-amber" data-cmd="fastboot_oem_unlock">oem unlock</button>
+                </div>
+              </div>
+
+              <div class="action-panel">
+                <h3>3. Stream-Flash vbmeta (Optional)</h3>
+                <input type="text" id="vbPart" class="input mono" value="${esc(defaultVbPart)}" placeholder="vbmeta / vbmeta_a / vbmeta_b" />
+                <input type="file" id="vbFile" class="input" accept=".img,.bin" />
+                <button type="button" class="btn" id="flashVbBtn">Upload &amp; Flash vbmeta (disable verity)</button>
+              </div>
+
+              <div class="action-panel">
+                <h3>4. Stream-Flash Root Boot Image</h3>
+                <input type="text" id="bootPart" class="input mono" value="${esc(defaultBootPart)}" placeholder="boot_a / boot_b / init_boot_b" />
+                <input type="file" id="bootFile" class="input" accept=".img,.bin" />
+                <button type="button" class="btn btn-primary" id="flashBootBtn">Upload &amp; Flash Root Image</button>
+              </div>
+
+              <div class="action-panel">
+                <h3>5. Install Magisk APK (After Reboot)</h3>
+                <input type="file" id="apkFile" class="input" accept=".apk" />
+                <button type="button" class="btn btn-primary" id="installApkBtn">Push &amp; Install Magisk APK</button>
+              </div>
+
+              <div class="action-panel">
+                <h3>6. Customer Screen Message</h3>
+                <input type="text" id="custMsg" class="input" placeholder="e.g. Press Volume Up on Target Phone..." />
+                <button type="button" class="btn" id="sendMsgBtn">Update Customer Screen</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>Live Execution Logs</h2>
+            <div id="opLogs" class="logs">${(s.events || []).map((ev) => `[${new Date(ev.ts).toLocaleTimeString()}] ${ev.type}: ${ev.message}${ev.data ? "\n  " + JSON.stringify(ev.data) : ""}`).join("\n") || "Waiting for events..."}</div>
+          </div>
+        `;
+
+        if (shouldScrollLogs) {
+          const lb = document.getElementById("opLogs");
+          if (lb) lb.scrollTop = lb.scrollHeight;
+        }
+
+        document.getElementById("copyAiBtn").onclick = async () => {
+          const text = v.summaryForAi || JSON.stringify(d, null, 2);
+          await navigator.clipboard.writeText(text);
+          alert("Device telemetry copied! Paste it into Antigravity chat to verify stock firmware & patch.");
+        };
+
+        document.getElementById("closeSessBtn").onclick = async () => {
+          if (!confirm(`Close session #${s.id}?`)) return;
+          await api(`/api/operator/session?id=${encodeURIComponent(s.id)}`, { method: "DELETE" });
+          selectedId = null;
+          fetchSessions();
+        };
+
+        el.detailArea.querySelectorAll("[data-cmd]").forEach((btn) => {
+          btn.onclick = async () => {
+            btn.disabled = true;
+            try {
+              await api("/api/operator/command", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ sessionId: s.id, action: btn.dataset.cmd, params: {} })
+              });
+              fetchSessions();
+            } catch (e) {
+              alert(e.message);
+            } finally {
+              btn.disabled = false;
+            }
+          };
+        });
+
+        async function uploadAndFlash(fileInputId, kind, action, partition) {
+          const input = document.getElementById(fileInputId);
+          const file = input && input.files && input.files[0];
+          if (!file) { alert("আগে ফাইল সিলেক্ট করুন!"); return; }
+          const res = await fetch(`/api/operator/upload?session=${encodeURIComponent(s.id)}&kind=${encodeURIComponent(kind)}&filename=${encodeURIComponent(file.name)}`, {
+            method: "POST",
+            headers: { "x-operator-key": operatorKey, "Content-Type": "application/octet-stream" },
+            body: file
+          });
+          const up = await res.json();
+          if (!res.ok) throw new Error(up.error || "Upload failed");
+
+          await api("/api/operator/command", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              sessionId: s.id,
+              action,
+              params: { payloadId: up.payloadId, partition, sha256: up.sha256, size: up.size }
+            })
+          });
+          fetchSessions();
+        }
+
+        document.getElementById("flashVbBtn").onclick = () =>
+          uploadAndFlash("vbFile", "vbmeta", "fastboot_flash_vbmeta", document.getElementById("vbPart").value.trim()).catch((e) => alert(e.message));
+
+        document.getElementById("flashBootBtn").onclick = () =>
+          uploadAndFlash("bootFile", "boot", "fastboot_flash_boot", document.getElementById("bootPart").value.trim()).catch((e) => alert(e.message));
+
+        document.getElementById("installApkBtn").onclick = () =>
+          uploadAndFlash("apkFile", "apk", "adb_install_apk", "").catch((e) => alert(e.message));
+
+        document.getElementById("sendMsgBtn").onclick = async () => {
+          const msg = document.getElementById("custMsg").value.trim();
+          if (!msg) return;
+          await api("/api/operator/command", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ sessionId: s.id, action: "ui_message", params: { message: msg } })
+          });
+          document.getElementById("custMsg").value = "";
+          fetchSessions();
+        };
+      }
+
+      el.loginBtn.onclick = () => tryLogin(el.keyInput.value);
+      el.keyInput.addEventListener("keydown", (e) => { if (e.key === "Enter") tryLogin(el.keyInput.value); });
+      el.refreshBtn.onclick = fetchSessions;
+      el.logoutBtn.onclick = () => {
+        sessionStorage.removeItem("vs_op_key");
+        location.reload();
+      };
+
+      if (operatorKey) tryLogin(operatorKey);
+    })();
+  </script>
+</body>
+</html>

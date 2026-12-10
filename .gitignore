@@ -1,0 +1,8 @@
+# Ignore private secrets & intermediate Android build artifacts
+relay-server/.operator-key
+android-otg-app/vsroot.keystore
+*.keystore
+*.jks
+android-otg-app/build/
+.DS_Store
+Thumbs.db

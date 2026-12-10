@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="vsBg" x1="8" y1="6" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F766E"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="vsAccent" x1="16" y1="16" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#99F6E4"/>
+      <stop offset="100%" stop-color="#2DD4BF"/>
+    </linearGradient>
+  </defs>
+  <!-- Outer precision badge -->
+  <rect width="64" height="64" rx="16" fill="url(#vsBg)"/>
+  <rect x="2.2" y="2.2" width="59.6" height="59.6" rx="14" stroke="#99F6E4" stroke-opacity="0.28" stroke-width="1.5"/>
+
+  <!-- Subtle hardware circuit pins top/bottom -->
+  <path d="M24 7v4M32 7v4M40 7v4M24 53v4M32 53v4M40 53v4" stroke="#5EEAD4" stroke-opacity="0.45" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Geometric V (left) -->
+  <path d="M14.5 21.5L22.2 42.5L29.9 21.5" stroke="#FFFFFF" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Geometric S (right) -->
+  <path d="M48.5 24.5C48.5 22.3 46.2 21 42.8 21C39.2 21 37 22.6 37 25.1C37 28 39.6 29 43 30C46.8 31.1 49.3 32.3 49.3 35.8C49.3 39.2 46.5 41.8 42.4 41.8C38.6 41.8 36.2 40.2 35.8 38" stroke="url(#vsAccent)" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Small Root node indicator -->
+  <circle cx="22.2" cy="48" r="2.2" fill="#5EEAD4"/>
+  <path d="M28 48H47" stroke="#5EEAD4" stroke-opacity="0.55" stroke-width="1.8" stroke-linecap="round"/>
+</svg>

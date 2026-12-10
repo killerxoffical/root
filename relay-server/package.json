@@ -1,0 +1,14 @@
+{
+  "name": "vs-root-space-relay",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Zero-dependency live relay, automated compatibility verifier, and operator console for VS ROOT SPACE",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test-relay.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
